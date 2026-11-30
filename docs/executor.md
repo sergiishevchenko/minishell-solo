@@ -8,7 +8,8 @@ redirections, set up pipes, fork when needed, and wait for status.
 **Entry:** `exec_node(t_shell *sh, t_node *node)` — called from `process_line`
 after heredocs succeed.  
 **Related:** [expand.md](expand.md), [heredoc.md](heredoc.md), [ast.md](ast.md),
-[e_ntype.md](e_ntype.md).
+[e_ntype.md](e_ntype.md), [pipes.md](pipes.md), [redirs.md](redirs.md),
+[builtins.md](builtins.md).
 
 ---
 
@@ -233,3 +234,5 @@ exec_command
   apply_redirs (none) → builtin_cd updates sh->env / cwd
   restore fds → return status
 ```
+
+Deep dives: [pipes.md](pipes.md), [redirs.md](redirs.md), [builtins.md](builtins.md).

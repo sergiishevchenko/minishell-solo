@@ -15,7 +15,7 @@ targets. Expansion happens when a command is about to run.
 - `expand_heredoc_line` — `$` only, for unquoted heredoc bodies
 
 **Types:** [`t_exp`](structs.md#t_exp). Related: [heredoc.md](heredoc.md),
-[executor.md](executor.md), [ast.md](ast.md).
+[executor.md](executor.md), [ast.md](ast.md), [globs.md](globs.md).
 
 ---
 
