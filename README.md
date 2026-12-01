@@ -51,10 +51,11 @@ commands from a pipe or a script).
 
 | Flow | Docs |
 |------|------|
+| Shell | [shell](docs/shell.md) · [status](docs/status.md) · [signals](docs/signals.md) |
 | Input → tree | [lexer](docs/lexer.md) → [parser](docs/parser.md) → [ast](docs/ast.md) |
-| Before / at run | [heredoc](docs/heredoc.md) → [expand](docs/expand.md) → [executor](docs/executor.md) |
-| Deep dives | [pipes](docs/pipes.md) · [redirs](docs/redirs.md) · [builtins](docs/builtins.md) · [globs](docs/globs.md) · [envs](docs/envs.md) |
-| Meta | [structs](docs/structs.md) · [signals](docs/signals.md) · [e_tok](docs/e_tok.md) · [e_ntype](docs/e_ntype.md) |
+| Before / at run | [heredoc](docs/heredoc.md) → [expand](docs/expand.md) → [executor](docs/executor.md) → [path](docs/path.md) |
+| Deep dives | [pipes](docs/pipes.md) · [redirs](docs/redirs.md) · [builtins](docs/builtins.md) · [globs](docs/globs.md) · [envs](docs/envs.md) · [bonus](docs/bonus.md) |
+| Meta | [structs](docs/structs.md) · [e_tok](docs/e_tok.md) · [e_ntype](docs/e_ntype.md) |
 
 #### 1. Shell loop
 
@@ -462,6 +463,7 @@ python3 tests/interactive_test.py               # signal / prompt tests
 
 | Doc | Covers |
 |-----|--------|
+| [docs/shell.md](docs/shell.md) | `main`, loop, readline / non-interactive input |
 | [docs/lexer.md](docs/lexer.md) | Line → `t_token` list |
 | [docs/parser.md](docs/parser.md) | Tokens → AST |
 | [docs/ast.md](docs/ast.md) | Tree shape and place in the pipeline |
@@ -471,10 +473,13 @@ python3 tests/interactive_test.py               # signal / prompt tests
 | [docs/expand.md](docs/expand.md) | Quotes, `$`, word-split, glob marks |
 | [docs/globs.md](docs/globs.md) | `*` mandatory stub vs bonus matching |
 | [docs/executor.md](docs/executor.md) | `exec_node`, wait, dispatch |
+| [docs/path.md](docs/path.md) | `PATH`, `resolve_cmd`, `execve`, 126/127 |
 | [docs/pipes.md](docs/pipes.md) | `\|` pipelines and fd wiring |
 | [docs/redirs.md](docs/redirs.md) | `<` `>` `>>` `<<` apply / ambiguous |
 | [docs/builtins.md](docs/builtins.md) | echo cd pwd export unset env exit |
 | [docs/envs.md](docs/envs.md) | `t_env` list, init, get/set/unset, `env_to_array` |
+| [docs/bonus.md](docs/bonus.md) | `&&` `\|\|` `()`, subshell, bonus glob |
+| [docs/status.md](docs/status.md) | `$?`, `waitpid` decode, 126/127/130/131 |
 | [docs/structs.md](docs/structs.md) | Core types (`t_shell`, `t_node`, `t_exp`, …) |
 | [docs/signals.md](docs/signals.md) | Prompt / exec / heredoc signals |
 | [docs/sigaction.md](docs/sigaction.md) | `sigaction` usage notes |
