@@ -129,7 +129,7 @@ flowchart TB
 
   SH --> LEX[Lexer<br/>str → T_*]
   SH --> PAR[Parser<br/>T_* → N_*]
-  SH --> HD[Heredoc<br/>fill << /tmp]
+  SH --> HD["Heredoc<br/>fill heredoc /tmp"]
   SH --> EXP["Expand*<br/>quotes · $ · split · *"]
   SH --> EXE[Executor<br/>walk AST · pipes]
   SH --> BU[Builtins<br/>echo cd export …]
@@ -197,8 +197,8 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-  W[AST walk] --> H{T_HEREDOC?}
-  H --> I[heredoc_init<br/>quoted? · delim · /tmp path · write fd]
+  W[AST walk] --> H{T_HEREDOC}
+  H --> I["heredoc_init<br/>quoted, delim, /tmp path, write fd"]
   I --> F[fork]
 
   F --> CH[child]
@@ -455,3 +455,24 @@ make bonus && ./tests/run_tests.sh bonus        # bonus tests
 python3 tests/interactive_test.py               # signal / prompt tests
 ./tests/check_leaks.sh                          # leak check
 ```
+
+## Documentation
+
+| Doc | Covers |
+|-----|--------|
+| [docs/lexer.md](docs/lexer.md) | Line → `t_token` list |
+| [docs/parser.md](docs/parser.md) | Tokens → AST |
+| [docs/ast.md](docs/ast.md) | Tree shape and place in the pipeline |
+| [docs/e_tok.md](docs/e_tok.md) | Token kinds (`T_*`) |
+| [docs/e_ntype.md](docs/e_ntype.md) | Node kinds (`N_*`) |
+| [docs/heredoc.md](docs/heredoc.md) | `<<` collection before exec |
+| [docs/expand.md](docs/expand.md) | Quotes, `$`, word-split, glob marks |
+| [docs/globs.md](docs/globs.md) | `*` mandatory stub vs bonus matching |
+| [docs/executor.md](docs/executor.md) | `exec_node`, wait, dispatch |
+| [docs/pipes.md](docs/pipes.md) | `\|` pipelines and fd wiring |
+| [docs/redirs.md](docs/redirs.md) | `<` `>` `>>` `<<` apply / ambiguous |
+| [docs/builtins.md](docs/builtins.md) | echo cd pwd export unset env exit |
+| [docs/envs.md](docs/envs.md) | `t_env` list, init, get/set/unset, `env_to_array` |
+| [docs/structs.md](docs/structs.md) | Core types (`t_shell`, `t_node`, `t_exp`, …) |
+| [docs/signals.md](docs/signals.md) | Prompt / exec / heredoc signals |
+| [docs/sigaction.md](docs/sigaction.md) | `sigaction` usage notes |
