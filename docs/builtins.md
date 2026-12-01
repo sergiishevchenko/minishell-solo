@@ -7,7 +7,8 @@ cwd, env, or exit the process (`cd`, `export`, `unset`, `exit`).
 **Files:** `src/builtin/*.c`  
 **Entry:** `is_builtin` / `run_builtin` — called from `exec_command` (parent) or
 `run_cmd_child` (pipeline / forked path).  
-**Related:** [executor.md](executor.md), [expand.md](expand.md), [structs.md](structs.md).
+**Related:** [executor.md](executor.md), [expand.md](expand.md),
+[envs.md](envs.md), [structs.md](structs.md).
 
 ---
 
