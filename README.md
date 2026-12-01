@@ -49,14 +49,6 @@ commands from a pipe or a script).
 
 ### Project Architecture
 
-| Flow | Docs |
-|------|------|
-| Shell | [shell](docs/shell.md) · [status](docs/status.md) · [signals](docs/signals.md) |
-| Input → tree | [lexer](docs/lexer.md) → [parser](docs/parser.md) → [ast](docs/ast.md) |
-| Before / at run | [heredoc](docs/heredoc.md) → [expand](docs/expand.md) → [executor](docs/executor.md) → [path](docs/path.md) |
-| Deep dives | [pipes](docs/pipes.md) · [redirs](docs/redirs.md) · [builtins](docs/builtins.md) · [globs](docs/globs.md) · [envs](docs/envs.md) · [bonus](docs/bonus.md) |
-| Meta | [structs](docs/structs.md) · [e_tok](docs/e_tok.md) · [e_ntype](docs/e_ntype.md) |
-
 #### 1. Shell loop
 
 ```mermaid
