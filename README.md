@@ -283,14 +283,16 @@ flowchart TB
 
 ```mermaid
 flowchart TD
-  COMMON["common src/<br/>shell · lexer · parser · heredoc<br/>expand · exec · builtin · env"]
-  COMMON --> M["make"]
+  COMMON["common src/<br/>shell lexer parser heredoc<br/>expand exec builtin env"]
+  COMMON --> M[make]
   COMMON --> B["make bonus"]
-  M --> MO["+ src/mandatory/<br/>lexer_ops · parser_line<br/>exec_node · glob stub"]
-  B --> BO["+ src/bonus/<br/>lexer_ops · parser_line<br/>exec_node · real glob<br/>&& || ()"]
+  M --> MO["+ src/mandatory/<br/>lexer_ops parser_line<br/>exec_node glob stub"]
+  B --> BO["+ src/bonus/<br/>lexer_ops parser_line<br/>exec_node real glob<br/>and or subshell"]
   MO --> BIN["./minishell"]
   BO --> BIN
-```#### Directory layout
+```
+
+#### Directory layout
 
 ```text
 minishell
