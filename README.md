@@ -49,12 +49,12 @@ commands from a pipe or a script).
 
 ### Project Architecture
 
-Docs per stage: [lexer](docs/lexer.md) → [parser](docs/parser.md) →
-[heredoc](docs/heredoc.md) → [executor](docs/executor.md) +
-[expand](docs/expand.md). Also: [pipes](docs/pipes.md),
-[redirs](docs/redirs.md), [builtins](docs/builtins.md),
-[globs](docs/globs.md), [envs](docs/envs.md). Tree: [ast](docs/ast.md).
-Signals: [signals](docs/signals.md).
+| Flow | Docs |
+|------|------|
+| Input → tree | [lexer](docs/lexer.md) → [parser](docs/parser.md) → [ast](docs/ast.md) |
+| Before / at run | [heredoc](docs/heredoc.md) → [expand](docs/expand.md) → [executor](docs/executor.md) |
+| Deep dives | [pipes](docs/pipes.md) · [redirs](docs/redirs.md) · [builtins](docs/builtins.md) · [globs](docs/globs.md) · [envs](docs/envs.md) |
+| Meta | [structs](docs/structs.md) · [signals](docs/signals.md) · [e_tok](docs/e_tok.md) · [e_ntype](docs/e_ntype.md) |
 
 #### 1. Shell loop
 
@@ -112,13 +112,13 @@ Happy path for `echo "$USER" | wc -l`:
 
 ```mermaid
 flowchart LR
-  A["echo \"$USER\" | wc -l"] --> B[lex]
-  B --> C["T_WORD · T_WORD · T_PIPE · T_WORD · T_WORD"]
+  A["echo $USER | wc -l"] --> B[lex]
+  B --> C["T_WORD T_WORD T_PIPE T_WORD T_WORD"]
   C --> D[parse]
-  D --> E["N_PIPE<br/>echo \"$USER\" | wc -l"]
+  D --> E["N_PIPE: echo $USER / wc -l"]
   E --> F[read_heredocs]
   F --> G[exec_pipeline]
-  G --> H["expand → run → $?"]
+  G --> H["expand, run, $?"]
 ```
 
 #### 3. Modules
@@ -222,17 +222,17 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  W["raw word on AST<br/>(quotes still in string)"] --> EW[expand_word / expand_args]
-  EW --> A["strip quotes<br/>$VAR / $?<br/>word-split if unquoted<br/>unquoted * → GLOB_MARK"]
+  W["raw word on AST<br/>quotes still in string"] --> EW[expand_word / expand_args]
+  EW --> A["strip quotes<br/>$VAR / $?<br/>word-split if unquoted<br/>unquoted * to GLOB_MARK"]
   A --> G[expand_glob]
   G --> M[mandatory: restore_marks]
-  G --> B["bonus: match files in ."]
-  M --> OUT["argv[] / redir path"]
+  G --> B["bonus: match files in cwd"]
+  M --> OUT["argv / redir path"]
   B --> OUT
-  OUT --> AMB["0 or 2+ redir fields<br/>→ ambiguous redirect"]
+  OUT --> AMB["0 or 2+ redir fields<br/>ambiguous redirect"]
 
   HD["heredoc line<br/>unquoted delim only"] --> EHL[expand_heredoc_line]
-  EHL --> HD2["$ only · like \"...\"<br/>no split · no glob"]
+  EHL --> HD2["$ only like in double quotes<br/>no split, no glob"]
 ```
 
 #### 8. Signals
@@ -290,31 +290,7 @@ flowchart TD
   B --> BO["+ src/bonus/<br/>lexer_ops · parser_line<br/>exec_node · real glob<br/>&& || ()"]
   MO --> BIN["./minishell"]
   BO --> BIN
-```
-
-
-#### Documentation
-
-| Doc | Covers |
-|-----|--------|
-| [docs/lexer.md](docs/lexer.md) | Line → `t_token` list |
-| [docs/parser.md](docs/parser.md) | Tokens → AST |
-| [docs/ast.md](docs/ast.md) | Tree shape and place in the pipeline |
-| [docs/e_tok.md](docs/e_tok.md) | Token kinds (`T_*`) |
-| [docs/e_ntype.md](docs/e_ntype.md) | Node kinds (`N_*`) |
-| [docs/heredoc.md](docs/heredoc.md) | `<<` collection before exec |
-| [docs/expand.md](docs/expand.md) | Quotes, `$`, word-split, glob marks |
-| [docs/globs.md](docs/globs.md) | `*` mandatory stub vs bonus matching |
-| [docs/executor.md](docs/executor.md) | `exec_node`, wait, dispatch |
-| [docs/pipes.md](docs/pipes.md) | `\|` pipelines and fd wiring |
-| [docs/redirs.md](docs/redirs.md) | `<` `>` `>>` `<<` apply / ambiguous |
-| [docs/builtins.md](docs/builtins.md) | echo cd pwd export unset env exit |
-| [docs/envs.md](docs/envs.md) | `t_env` list, init, get/set/unset, `env_to_array` |
-| [docs/structs.md](docs/structs.md) | Core types (`t_shell`, `t_node`, `t_exp`, …) |
-| [docs/signals.md](docs/signals.md) | Prompt / exec / heredoc signals |
-| [docs/sigaction.md](docs/sigaction.md) | `sigaction` usage notes |
-
-#### Directory layout
+```#### Directory layout
 
 ```text
 minishell
@@ -322,7 +298,7 @@ minishell
 ├── include/
 │   ├── minishell.h            # Types, prototypes, macros
 │   └── minishell_bonus.h
-├── docs/                      # Architecture deep-dives (see table above)
+├── docs/                      # Deep-dives (see Documentation at the end)
 ├── src/
 │   ├── shell/                 # Entry, loop, signals, input, errors, utils
 │   │   ├── main.c
