@@ -1,7 +1,6 @@
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
@@ -19,8 +18,6 @@
 # define E_RED "\033[1;31m"
 # define E_YELLOW "\033[1;33m"
 # define E_CYAN "\033[1;36m"
-# define E_MAGENTA "\033[1;35m"
-# define E_GREEN "\033[1;32m"
 # define E_RESET "\033[0m"
 # define HD_PREFIX "/tmp/.minishell_heredoc_"
 # define GLOB_MARK 31 // stand-in for unquoted '*'; used by expand/glob 
