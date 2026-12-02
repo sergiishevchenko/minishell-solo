@@ -73,14 +73,9 @@ OBJS		= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 MAND_OBJS	= $(addprefix $(OBJ_DIR)/, $(MAND_SRCS:.c=.o))
 BONUS_OBJS	= $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
 
-all: libft $(NAME)
-
-libft:
-	@$(SUBMAKE) fclean
-	@$(SUBMAKE)
+all: $(NAME)
 
 $(LIBFT): $(LIBFT_SRCS) $(LIBFT_DIR)/libft.h
-	@$(SUBMAKE) fclean
 	@$(SUBMAKE)
 
 ifeq ($(wildcard $(NAME)),)
@@ -91,12 +86,12 @@ endif
 
 $(NAME): $(LIBFT) $(OBJS) $(MAND_OBJS) $(if $(BONUS_FLAG),FORCE)
 	@nm $(LIBFT) >/dev/null 2>&1 || (printf "$(RED)libft.a unreadable — rebuild libft on this OS$(RESET)\n"; exit 1)
-	@nm $(LIBFT) 2>/dev/null | grep -q ft_bzero || (printf "$(RED)libft.a has no ft_* symbols (stale Mac objects?) — run: rm -f libft/*.o libft/*.a obj/**/*.o && make$(RESET)\n"; exit 1)
+	@nm $(LIBFT) 2>/dev/null | grep -q ft_bzero || (printf "$(RED)libft.a has no ft_* symbols (stale Mac objects?) — run: make fclean && make$(RESET)\n"; exit 1)
 	@$(CC) $(CFLAGS) $(OBJS) $(MAND_OBJS) $(LIBFT) $(LDLIBS) -o $(NAME)
 	@rm -f .bonus
 	@printf "$(MAGENTA)[minishell]$(RESET) $(GREEN)$(NAME) built (mandatory)$(RESET)\n"
 
-bonus: libft $(if $(wildcard $(NAME)),,FORCE_BONUS) .bonus
+bonus: $(if $(wildcard $(NAME)),,FORCE_BONUS) .bonus
 
 FORCE_BONUS:
 	@rm -f .bonus
@@ -127,4 +122,4 @@ fclean:
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re libft FORCE FORCE_BONUS
+.PHONY: all bonus clean fclean re FORCE FORCE_BONUS
